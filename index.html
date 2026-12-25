@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" manifest="cache.appcache">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#071522" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <title>ElNino — PS5 14.22 / 14.23 FontRanges native bootstrap</title>
+    <title>محمد خالد للشروحات صيانه تهكير 07714434273</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="update-badge" id="update-badge" role="status" hidden><span aria-hidden="true">↻</span> <span id="update-badge-text">NEW UPDATE</span></div>
     <main class="page">
       <header class="intro">
         <div class="brand-row">
@@ -32,16 +32,37 @@
         </div>
       </header>
 
+      <section class="cache-panel" aria-label="Page cache and activation">
+        <div class="cache-main">
+          <div class="cache-icon" aria-hidden="true">⇩</div>
+          <div class="cache-info">
+            <div class="cache-heading">
+              <h2 id="cache-title">Preparing page cache</h2>
+              <span id="cache-version" class="cache-version">Checking…</span>
+            </div>
+            <div class="cache-progress-row">
+              <div class="cache-track" id="cache-progress" role="progressbar" aria-label="Cache completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="cache-fill"></span></div>
+              <strong id="cache-percent">0%</strong>
+            </div>
+            <p class="cache-detail" id="cache-detail" aria-live="polite">Please wait while the local page files are prepared.</p>
+          </div>
+        </div>
+        <div class="cache-actions">
+          <button type="button" id="retry-cache" class="cache-retry" hidden>Retry cache</button>
+          <button type="button" id="activate-page" class="activate-page" disabled><span aria-hidden="true">▶</span> Activate Page</button>
+        </div>
+      </section>
+
       <section class="console" aria-label="Jailbreak logs">
         <div class="console-header">
           <div class="console-heading">
             <span class="console-icon" aria-hidden="true">&gt;_</span>
             <h2>Logs</h2>
           </div>
-          <span class="console-status"><span class="status-dot" id="status-dot"></span><span id="status-text">Ready</span></span>
+          <span class="console-status"><span class="status-dot" id="status-dot"></span><span id="status-text">Waiting for activation</span></span>
         </div>
         <div class="log-output" id="log-output" role="log" aria-live="polite" aria-relevant="additions">
-          <pre id="console"></pre>
+          <pre id="console"></pre><p class="empty-state" id="logs-placeholder">Logs will start only after you activate the page.</p>
         </div>
         <div class="console-footer"><span>CONSOLE OUTPUT</span><span id="log-count">native bootstrap</span></div>
       </section>
@@ -53,29 +74,7 @@
       </p>
     </main>
 
-    <!-- Native bootstrap: load the modular src/ chain entry. src/main.js loads
-         src/core.js (the logger that writes to #console above) and the rest of the
-         chain, then runs fontranges_main(). All on-screen output goes through #console. -->
-    <script>
-      (function () {
-        // Primary: the src/main.js next to this page. On some hosts (e.g. the
-        // manuals.playstation.net redirect) that relative load intermittently
-        // fails, so fall back to the canonical GitHub Pages copy.
-        const FALLBACK = 'https://breadjs.github.io/elnino/src/main.js';
-        const cacheBust = '?v=' + Date.now();
-
-        function load(src, onerror) {
-          const script = document.createElement('script');
-          script.src = src + cacheBust;
-          script.async = false;
-          if (onerror) script.onerror = onerror;
-          document.body.appendChild(script);
-        }
-
-        load('src/main.js', function () {
-          load(FALLBACK);
-        });
-      })();
-    </script>
+    <script src="cache-meta.js"></script>
+    <script src="page-cache.js"></script>
   </body>
 </html>
